@@ -17,6 +17,7 @@ fetch(url)
 afficheToday(data.current)
 //change le background du body
 weatherBg(data.current.weather_code)
+afficherLaMeteoDesJoursSuivants(data.daily)
     })
 
     //role : affiche le temps qu'il fait aujourd'hui
@@ -77,4 +78,23 @@ function weatherBg(code){
     //bg-weath-
     //je la donne au body
     document.querySelector("body").classList.add(classeCSS)
+}
+function afficherLaMeteoDesJoursSuivants(daily){
+    //Daily est  un objet avec des cles temperature_2m_max, tempetature_2n_min, weather_code, et time, il faut a chaque fois que je prenne la meme position dans les tableau pour afficher les petites cartes de demain, apres demain etc...
+// je vais chercher la zone dans laquelle injecter les petites cartes
+let div = document.querySelector(".carousel-daily-container")
+// pour chaque element des tableaux :
+for(let i=0; i<=6; i++){
+//je reconstruit le bout de template
+// je l'injecte dans la div
+let template =`<div class="dayly-weather">
+<h4>${daily.time[i]}</h4>
+<div class="minipicto minipicto-${weatherAnalysis(daily.
+weather_code[i])}"></div>
+<h3 class="tmax">${daily.temperature_2m_max[i]}°C</h3>
+<h3 class="tmin">${daily.temperature_2m_min[i]}°C</h3>
+</div>`
+// j'affiche chaque petite carte dans la bonne div
+div.innerHTML += template
+}
 }
